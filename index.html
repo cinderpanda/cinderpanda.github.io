@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'">
+<title>Cinderpanda, a personal AI assistant for Windows</title>
+<meta name="description" content="Cinderpanda works with AI models on your own PC and asks before it acts. An early version for Windows, with public source.">
+<link rel="canonical" href="https://cinderpanda.github.io/">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<meta name="theme-color" content="#fde9e2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3a2219" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cinderpanda.github.io/">
+<meta property="og:site_name" content="Cinderpanda">
+<meta property="og:title" content="Cinderpanda, a personal AI assistant for Windows">
+<meta property="og:description" content="It works with AI models on your own PC, and asks before it acts.">
+<meta property="og:image" content="https://cinderpanda.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red panda hangs from a swing beside the Cinderpanda logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="terms/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Geist; src: url(terms/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+/* The same colours as terms/index.html, plus the orange of the app's buttons. */
+:root { color-scheme: light dark; --bg: #fcfbfa; --panel: #f5f1ee; --wash: #fde9e2; --pick: #fbd3c3; --line: #e5dcd5; --text: #2b1a14; --soft: #6a5a53; --link: #a8430f; --fire: #e8601c; --fire-up: #f4732b; --on-fire: #2b1a14; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1a1412; --panel: #241b17; --wash: #3a2219; --pick: #573021; --line: #372c27; --text: #f4e9e1; --soft: #b9a89e; --link: #ff9a63; --fire: #f4732b; --fire-up: #ff8a47; --on-fire: #1a1412; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 Geist, "Segoe UI", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; } ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-underline-offset: 3px; }
+:is(a, input, summary):focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -.028em; text-wrap: balance; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+p, dd { text-wrap: pretty; }
+.wrap { width: min(100% - 2 * clamp(1.25rem, 5vw, 4rem), 74rem); margin-inline: auto; }
+.words { display: grid; gap: 1rem; align-content: start; max-width: 36rem; }
+.words h3 { margin-top: 1.4rem; }
+.shot { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #1e1e1e; }
+.shot img { width: 100%; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 3; padding: .6rem 1rem; background: var(--bg); } .skip:focus { top: 1rem; }
+
+/* The first screen: the panda hangs from the top edge of the page, as at the first start of the app. */
+.hero { position: relative; background: var(--wash); padding-bottom: clamp(9rem, 24vw, 21rem); }
+.bar { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .2rem 1.6rem; padding-top: 1.3rem; font-size: .98rem; }
+.bar a, .bar label { padding: .35rem 0; color: var(--text); text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar label { display: flex; align-items: center; gap: .5rem; cursor: pointer; } .bar input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--fire); }
+.start { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); min-height: clamp(27rem, 41vw, 38rem); align-items: center; }
+.hang { position: absolute; top: 0; width: clamp(15rem, 25.5vw, 23.5rem); }
+.hello { grid-column: 2; padding-top: 2.5rem; }
+h1 { display: flex; align-items: center; gap: .22em; margin-left: -.05em; font-size: clamp(2.5rem, 7.2vw, 6rem); font-weight: 650; line-height: 1; letter-spacing: -.045em; }
+h1 img { width: 1.25em; flex: none; }
+.lead { max-width: 33rem; margin-top: 1.5rem; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; }
+.buttons { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.35rem; padding: .7rem 1.4rem; border: 2px solid var(--fire); border-radius: 10px; font-size: 1.1rem; font-weight: 600; line-height: 1.2; text-decoration: none; color: var(--text); }
+.button svg { width: 1.35rem; height: 1.35rem; flex: none; }
+.button:hover { background: var(--pick); }
+.button.main { background: var(--fire); color: var(--on-fire); } .button.main:hover { background: var(--fire-up); border-color: var(--fire-up); }
+.note { display: grid; gap: .5rem; max-width: 33rem; margin-top: 1rem; } .note b { font-weight: 600; }
+details.note { display: block; margin-top: .6rem; } summary { width: fit-content; padding: .3rem 0; color: var(--link); font-weight: 500; cursor: pointer; } summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+details ul { display: grid; gap: .45rem; padding: .4rem 0 .4rem 1.2rem; list-style: disc; }
+
+main > section { margin-top: clamp(5rem, 11vw, 9.5rem); }
+main > .chat { position: relative; margin-top: calc(-1 * clamp(6rem, 19vw, 17rem)); }
+.chat .under { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3.4rem); }
+
+.remote { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+kbd { padding: .1em .4em; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); font: inherit; font-size: .92em; white-space: nowrap; }
+.market { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.market .words h3:first-child { margin-top: 0; }
+
+.rules { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; }
+.rules h2 { grid-column: 1 / -1; max-width: 17em; }
+.rules dl { margin-top: .8rem; } .rules dl div { padding: 1rem 0; border-top: 1px solid var(--line); }
+.rules dt { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
+
+.code .words { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); max-width: none; margin-bottom: clamp(2rem, 4vw, 3rem); } .code p { max-width: 38rem; }
+
+/* Six swings, tied to the top edge of their band. The length of the ropes is part of the pictures. */
+main > .swings { padding-bottom: clamp(3.5rem, 7vw, 6rem); background: var(--wash); }
+.swings .wrap { display: flex; flex-direction: column; } .swings ul { order: -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 clamp(1rem, 2vw, 2rem); }
+.swings li img { width: 100%; max-width: 11.5rem; margin: 0 auto; }
+.swings h3 { margin-top: 1rem; } .swings li p { margin-top: .3rem; font-size: 1rem; line-height: 1.5; }
+.swings .words { margin-top: clamp(3rem, 6vw, 5rem); max-width: 44rem; }
+
+.looks { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.tongues { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; font-size: 1.15rem; font-weight: 500; }
+
+main > .early { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--panel); }
+.early .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.4rem clamp(1.5rem, 4vw, 4rem); }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin-top: .6rem; font-weight: 500; } .links a { display: inline-block; padding: .3rem 0; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-block: 1.8rem; }
+footer p { display: flex; align-items: center; gap: .6rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; } footer .links { margin: 0; font-weight: 400; }
+
+@media (max-width: 1080px) {
+  .swings ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 3rem; }
+  .swings li:nth-child(n + 4) { position: relative; } .swings li:nth-child(n + 4)::before { content: ""; position: absolute; top: -2px; left: -1rem; right: -1rem; height: 4px; background: #a5754d; }
+}
+@media (max-width: 760px) {
+  .start { display: block; min-height: 0; } .hang { position: static; width: 12.5rem; margin-left: -1rem; } .hello { padding-top: 1.2rem; }
+  .bar { position: absolute; top: 0; right: clamp(1.25rem, 5vw, 4rem); display: grid; gap: 0; width: 7.2rem; padding-top: 1rem; } .bar label { order: 1; align-items: start; margin-top: .4rem; line-height: 1.3; } .bar input { flex: none; margin-top: .1rem; }
+  h1 { font-size: clamp(2.35rem, 12.2vw, 4.6rem); }
+  .button { flex: 1 1 14rem; }
+  .chat .under, .remote, .market, .rules, .code .words, .looks, .early .wrap { grid-template-columns: minmax(0, 1fr); }
+  .market .words { order: -1; }
+}
+@media (max-width: 560px) {
+  .swings ul { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .swings li, .swings li:nth-child(n + 4) { position: relative; display: grid; grid-template-columns: 7rem 1fr; column-gap: 1.2rem; grid-template-rows: 1fr auto; padding-bottom: 1.6rem; }
+  .swings li picture { grid-row: 1 / 3; } .swings h3 { align-self: end; margin: 0; }
+  .swings li:nth-child(n + 2)::before { content: ""; position: absolute; top: -2px; left: 0; right: auto; width: 7rem; height: 4px; background: #a5754d; }
+}
+/* "Keep the panda still" and reduced motion show the unmoving drawings. */
+:root:has(#still:checked) { & .p-idle { content: url(assets/panda/idle-still.svg); } & .p-searching { content: url(assets/panda/searching-still.svg); } & .p-reading { content: url(assets/panda/reading-still.svg); } & .p-executing { content: url(assets/panda/executing-still.svg); } & .p-writing { content: url(assets/panda/writing-still.svg); } & .p-thinking { content: url(assets/panda/thinking-still.svg); } & .p-coding { content: url(assets/panda/coding-still.svg); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar label { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <label><input type="checkbox" id="still" autocomplete="off"> Keep the panda still</label>
+      <a href="#features">What it can do</a>
+      <a href="https://github.com/cinderpanda/cinderpanda/blob/main/CHANGELOG.md">What's new</a>
+      <a href="terms/">Terms</a>
+    </div>
+    <div class="start">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/panda/idle-still.svg"><img class="hang p-idle" src="assets/panda/idle.svg" width="320" height="640" alt="Cinderpanda, a red panda with a small flame between its ears, hangs from a wooden swing"></picture>
+      <div class="hello">
+        <h1><img src="assets/logo.svg" width="128" height="128" alt="">Cinderpanda</h1>
+        <p class="lead">A personal AI assistant for Windows. It works with AI models on your own PC, and asks before it acts.</p>
+
+        <!-- DOWNLOAD: everything about the installer is here. The link always leads to the newest version.
+             Change the size when it grows, and the text about the warning when the installer is signed. -->
+        <div class="buttons">
+          <a class="button main" href="https://github.com/cinderpanda/cinderpanda/releases/latest/download/Cinderpanda-Setup.exe" aria-describedby="download-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+          <a class="button" href="https://github.com/cinderpanda/cinderpanda"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Check the source</a>
+        </div>
+        <div class="note" id="download-note">
+          <p>Free, for Windows 10 or 11 (64-bit), 118&nbsp;MB. It installs for you only and needs no administrator.</p>
+          <p>The installer is not signed, so Windows may show a blue warning. <b>More info</b>, then <b>Run anyway</b> starts it.</p>
+        </div>
+        <details class="note">
+          <summary>More about installing</summary>
+          <ul>
+            <li>For models on your own PC, you also need <a href="https://ollama.com">Ollama</a>. It is free.</li>
+            <li>To check the file first, compare its SHA&#8209;256 with the one on the <a href="https://github.com/cinderpanda/cinderpanda/releases/latest">release page</a>.</li>
+            <li>Cinderpanda does not update itself yet. Download the new installer and open it.</li>
+            <li>Your chats, keys and settings stay when you update or remove the app.</li>
+            <li>You can also <a href="https://github.com/cinderpanda/cinderpanda#from-the-source">install it from the source</a>.</li>
+          </ul>
+        </details>
+        <!-- END OF DOWNLOAD -->
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="chat wrap" id="features">
+    <a class="shot" href="assets/chat.webp"><picture><source media="(max-width: 560px)" srcset="assets/chat-phone.webp" width="1040" height="710"><img src="assets/chat.webp" srcset="assets/chat-small.webp 800w, assets/chat.webp 1600w" sizes="(max-width: 1300px) 92vw, 1184px" width="1600" height="1013" alt="A chat in Cinderpanda. The model Qwen 3.5 9B has answered with a small table that plans a rainy Sunday, and the panda swings in the corner."></picture></a>
+    <div class="under">
+      <h2>Chat without an account</h2>
+      <div class="words">
+        <p>Cinderpanda talks to models that run on your own PC through <a href="https://ollama.com">Ollama</a>. You need no account and no paid API, and your chats stay on your PC. There is no tracking.</p>
+        <p>If you like, you can add your own API keys or use AI websites you already have. Your messages then go to that provider.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="remote wrap">
+    <div class="words">
+      <h2>It can use your programs, after you say yes</h2>
+      <p>With Remote Control, the AI opens programs, clicks, types and arranges windows for you.</p>
+      <p>You see the whole plan first and approve it once. While it works, a cursor with the name of the AI shows where it is, and <kbd>Ctrl+Alt+Esc</kbd> stops it at once. Risky steps, such as sending or deleting, always ask.</p>
+      <p>Models still make mistakes, so read the plan and watch it work.</p>
+      <p><a href="https://github.com/cinderpanda/remote-control">Remote Control on GitHub</a></p>
+    </div>
+    <a class="shot" href="assets/remote-plan.webp"><img src="assets/remote-plan.webp" width="1040" height="836" loading="lazy" alt="A plan for Remote Control with numbered steps. It says why it asks, what it affects and what can be undone, above the buttons Approve this plan and Reject."></a>
+  </section>
+
+  <section class="market wrap">
+    <a class="shot" href="assets/marketplace.webp"><img src="assets/marketplace.webp" srcset="assets/marketplace-small.webp 800w, assets/marketplace.webp 1290w" sizes="(max-width: 760px) 92vw, 700px" width="1290" height="720" loading="lazy" alt="The marketplace in the app with two verified skills, Pawsteps and Remote Control."></a>
+    <div class="words">
+      <h3>Pawsteps helps you do it yourself</h3>
+      <p>It reads the program in front of you and tells you the next step in the chat. If you are stuck, it points at the right button.</p>
+      <p><a href="https://github.com/cinderpanda/pawsteps">Pawsteps on GitHub</a></p>
+      <h3>Both are free skills in the marketplace</h3>
+      <p>Verified skills are on Cinderpanda's official list, and the app checks that every file matches it. That is no guarantee that a skill is free of mistakes. You can also add a skill from any GitHub link, after a clear warning.</p>
+    </div>
+  </section>
+
+  <section class="rules wrap">
+    <h2>The app decides what may run. The AI never does.</h2>
+    <div class="words">
+      <p>Every kind of action has its own setting. No page, file or model can change it, and a history shows every decision.</p>
+      <dl>
+        <div><dt>Runs by itself</dt><dd>Looking things up and work inside your folders, after a safety check. You can make it ask every time instead.</dd></div>
+        <div><dt>Always asks</dt><dd>Deleting, installing, sending and changing Windows settings.</dd></div>
+        <div><dt>Never runs</dt><dd>Things like wiping disks or turning off virus protection.</dd></div>
+      </dl>
+    </div>
+    <a class="shot" href="assets/permissions.webp"><img src="assets/permissions.webp" srcset="assets/permissions-small.webp 800w, assets/permissions.webp 1290w" sizes="(max-width: 760px) 92vw, 660px" width="1290" height="1062" loading="lazy" alt="The permissions page. You choose between Ask every time, Automatic with safety checks, and Only what I allow, and set each action below."></a>
+  </section>
+
+  <section class="code wrap">
+    <div class="words">
+      <h2>Code opens beside the chat</h2>
+      <p>Longer code gets its own place with files, colours and line numbers. When you want a change, the model changes single places instead of writing everything again, and you see each changed line.</p>
+    </div>
+    <a class="shot" href="assets/code.webp"><img src="assets/code.webp" srcset="assets/code-small.webp 800w, assets/code.webp 1600w" sizes="(max-width: 1300px) 92vw, 1184px" width="1600" height="1013" loading="lazy" alt="A chat on the left and the Python file it wrote on the right, with line numbers and coloured code."></a>
+  </section>
+
+  <section class="swings">
+    <div class="wrap">
+      <div class="words">
+        <h2>The panda shows what the AI is doing</h2>
+        <p>In the app it hangs from the top of the window. It picks up a book when the AI reads, a magnifying glass when it searches, and waits with you when it needs your answer.</p>
+      </div>
+      <ul>
+        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/panda/searching-still.svg"><img class="p-searching" src="assets/panda/searching.svg" width="320" height="444" alt="The panda looks through a magnifying glass"></picture><h3>Browser</h3><p>Browses the web in a browser of its own, apart from yours.</p></li>
+        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/panda/reading-still.svg"><img class="p-reading" src="assets/panda/reading.svg" width="320" height="564" alt="The panda reads a book"></picture><h3>Documents</h3><p>Reads, creates and changes PDF, Word, Excel, PowerPoint and CSV files.</p></li>
+        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/panda/executing-still.svg"><img class="p-executing" src="assets/panda/executing.svg" width="320" height="394" alt="The panda runs a command on a laptop"></picture><h3>Files</h3><p>Sorts, renames and moves your files, with undo.</p></li>
+        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/panda/writing-still.svg"><img class="p-writing" src="assets/panda/writing.svg" width="320" height="524" alt="The panda writes on a notepad"></picture><h3>Memory</h3><p>Remembers what you tell it, on your PC, and forgets it when you ask.</p></li>
+        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/panda/thinking-still.svg"><img class="p-thinking" src="assets/panda/thinking.svg" width="320" height="424" alt="The panda thinks, with a paw at its mouth"></picture><h3>Voice input</h3><p>Talk instead of typing. Your voice becomes text on your PC and is never saved. You add it in the marketplace.</p></li>
+        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/panda/coding-still.svg"><img class="p-coding" src="assets/panda/coding.svg" width="320" height="584" alt="The panda writes code on a laptop"></picture><h3>Roblox Studio</h3><p>Builds and scripts in Studio. Little tested in the real Studio so far.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="looks wrap">
+    <div class="words">
+      <h2>Looks you can change</h2>
+      <p>Pick a ready-made theme or choose your own colours, and one of over thirty fonts.</p>
+      <h3>The app speaks 11 languages</h3>
+      <ul class="tongues"><li>English</li><li lang="pl">Polski</li><li lang="de">Deutsch</li><li lang="fr">Français</li><li lang="es">Español</li><li lang="pt">Português</li><li lang="it">Italiano</li><li lang="nl">Nederlands</li><li lang="ja">日本語</li><li lang="zh-Hans">简体中文</li><li lang="ko">한국어</li></ul>
+    </div>
+    <a class="shot" href="assets/themes.webp"><img src="assets/themes.webp" srcset="assets/themes-small.webp 800w, assets/themes.webp 1290w" sizes="(max-width: 760px) 92vw, 700px" width="1290" height="1062" loading="lazy" alt="The theme page with light, dark and neutral themes, and a button to make your own."></a>
+  </section>
+
+  <section class="early">
+    <div class="wrap">
+      <h2>An early version, made by one person</h2>
+      <div class="words">
+        <p>Cinderpanda is a personal project, made with a lot of help from AI. It works on the PC it was made on, but it has not been tested on many others.</p>
+        <p>Scripts you approve run with your Windows rights, so read before you say yes.</p>
+        <p>The source is public, so you can check how it works. No license has been chosen yet, so all rights are reserved for now.</p>
+        <ul class="links">
+          <li><a href="https://github.com/cinderpanda/cinderpanda/blob/main/docs/DEVELOPMENT.md#not-tested-or-not-there-yet">What is not tested yet</a></li>
+          <li><a href="https://github.com/cinderpanda/cinderpanda/blob/main/CHANGELOG.md">What's new in version 0.6.0</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><img src="assets/logo.svg" width="36" height="36" alt="">Cinderpanda</p>
+  <ul class="links">
+    <li><a href="https://github.com/cinderpanda/cinderpanda">GitHub</a></li>
+    <li><a href="https://github.com/cinderpanda/cinderpanda/blob/main/CHANGELOG.md">Changelog</a></li>
+    <li><a href="terms/">Terms &amp; Conditions</a></li>
+  </ul>
+</footer>
+</body>
+</html>
