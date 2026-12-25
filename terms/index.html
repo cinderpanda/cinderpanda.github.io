@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'">
+<title>Terms &amp; Conditions of Cinderpanda</title>
+<meta name="description" content="The rules for using Cinderpanda, a personal AI assistant for Windows, and the licenses of its parts.">
+<link rel="canonical" href="https://cinderpanda.github.io/terms/">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: Geist; src: url(geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light dark; --bg: #fcfbfa; --panel: #f5f1ee; --wash: #fde9e2; --pick: #fbd3c3; --line: #e5dcd5; --text: #2b1a14; --soft: #6a5a53; --link: #a8430f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1a1412; --panel: #241b17; --wash: #3a2219; --pick: #573021; --line: #372c27; --text: #f4e9e1; --soft: #b9a89e; --link: #ff9a63; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.65 Geist, "Segoe UI", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ol, ul { list-style: none; }
+a { color: var(--link); text-underline-offset: 3px; } a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; padding: .6rem 1rem; background: var(--bg); } .skip:focus { top: 1rem; }
+.page { display: grid; grid-template-columns: 21rem minmax(0, 1fr); }
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--wash); }
+.side img { display: block; width: 10.5rem; height: 12.5rem; margin: 0 auto; object-fit: cover; object-position: top; }
+.side ol { display: grid; gap: .1rem; padding: 1.2rem 1.2rem 1.6rem; } .side a { display: grid; grid-template-columns: 1.7rem 1fr; gap: .4rem; padding: .32rem .7rem; border-radius: 8px; color: var(--text); font-size: .92rem; line-height: 1.4; text-decoration: none; } .side a:hover { background: var(--pick); } .side span { text-align: right; font-variant-numeric: tabular-nums; }
+main { width: 100%; max-width: 50rem; margin: 0 auto; padding: 4.5rem 2rem 4rem; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -.028em; text-wrap: balance; }
+.date { margin-top: .8rem; color: var(--soft); } .lead { margin-top: 1.4rem; font-size: 1.22rem; line-height: 1.55; text-wrap: pretty; }
+section { display: grid; gap: .8rem; margin-top: 2.8rem; } h2 { font-size: 1.4rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; } h3 { margin-top: .8rem; font-size: 1.0625rem; font-weight: 600; } p { overflow-wrap: anywhere; }
+mark { padding: .05em 0; border-radius: 2px; box-shadow: .25em 0 var(--wash), -.25em 0 var(--wash); background: var(--wash); color: var(--link); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#licenses { margin-top: 3.6rem; padding-top: 2.8rem; border-top: 1px solid var(--line); }
+.parts { columns: 2; column-gap: 2.5rem; } .parts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: .3rem 0; break-inside: avoid; } .parts span { flex: none; color: var(--soft); }
+footer { margin-top: 3.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line); color: var(--soft); }
+@media (max-width: 860px) {
+  .page { display: block; } .side { position: static; height: auto; } .side img { width: 8.5rem; height: 10rem; } .side ol { max-width: 34rem; margin: 0 auto; padding-top: .8rem; } .side a { padding-block: .5rem; }
+  main { padding: 2.4rem 1.3rem 3rem; } .parts { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .side, .skip { display: none; } .page { display: block; } main { max-width: none; padding: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#text">Go to the text</a>
+<div class="page">
+<nav class="side" aria-label="Sections">
+<img src="panda.svg" alt="The Cinderpanda, a red panda on a swing, reading a book">
+<ol>
+<li><a href="#introduction-and-acceptance"><span>1.</span>Introduction and acceptance</a></li>
+<li><a href="#license-and-permitted-use"><span>2.</span>License and permitted use</a></li>
+<li><a href="#your-responsibilities"><span>3.</span>Your responsibilities</a></li>
+<li><a href="#what-is-not-allowed"><span>4.</span>What is not allowed</a></li>
+<li><a href="#ownership"><span>5.</span>Ownership</a></li>
+<li><a href="#skills-and-extensions"><span>6.</span>Skills and extensions</a></li>
+<li><a href="#ai-makes-mistakes"><span>7.</span>AI makes mistakes</a></li>
+<li><a href="#privacy-and-your-data"><span>8.</span>Privacy and your data</a></li>
+<li><a href="#other-services-and-links"><span>9.</span>Other services and links</a></li>
+<li><a href="#availability-and-changes-to-the-app"><span>10.</span>Availability and changes to the app</a></li>
+<li><a href="#no-guarantee-and-liability"><span>11.</span>No guarantee and liability</a></li>
+<li><a href="#ending-your-use"><span>12.</span>Ending your use</a></li>
+<li><a href="#when-these-terms-change"><span>13.</span>When these terms change</a></li>
+<li><a href="#law-and-courts"><span>14.</span>Law and courts</a></li>
+<li><a href="#contact"><span>15.</span>Contact</a></li>
+<li><a href="#licenses"><span>16.</span>Licenses of the parts</a></li>
+</ol>
+</nav>
+<main id="text">
+<h1>Terms &amp; Conditions</h1>
+<p class="date">Last updated: <time datetime="2026-12-25">December 25, 2026</time></p>
+<p class="lead">These are the rules for using <a href="https://github.com/cinderpanda/cinderpanda">Cinderpanda</a>, a personal AI assistant for Windows. The app shows the same text and asks you to accept it before you start.</p>
+<section id="introduction-and-acceptance">
+<h2>1. Introduction and acceptance</h2>
+<p>Cinderpanda is a personal project, made by one person. These terms are the rules for using it. You need to accept them before you can start.</p>
+<p>By accepting these terms, you agree to follow them. If you do not agree, do not accept them and do not use Cinderpanda.</p>
+<p>If you are too young to accept terms on your own where you live, ask a parent or guardian to read and accept them with you.</p>
+<p>The maker of Cinderpanda is the person behind the GitHub account cinderpanda. <mark>[To be completed: full name and postal address of the maker]</mark></p>
+</section>
+<section id="license-and-permitted-use">
+<h2>2. License and permitted use</h2>
+<p>You may download, install and use Cinderpanda for free on your own devices, as long as you follow these terms.</p>
+<p>You may use Cinderpanda for anything that is legal where you live.</p>
+<p>The source code is public on GitHub so that everyone can read it. No open source license has been chosen yet. All rights that are not given here stay with the maker. Without permission, you may not sell Cinderpanda or spread changed versions of it, unless the law or the rules of GitHub allow it.</p>
+</section>
+<section id="your-responsibilities">
+<h2>3. Your responsibilities</h2>
+<p>You decide what Cinderpanda does. You are responsible for what you ask it to do and for the steps you approve.</p>
+<p>Read what Cinderpanda wants to do before you approve it. Only use files, accounts and programs that you have the right to use, and keep your API keys and passwords safe.</p>
+<p>If you use your own API key, the provider may charge you for it. You pay these costs yourself.</p>
+</section>
+<section id="what-is-not-allowed">
+<h2>4. What is not allowed</h2>
+<p>Do not use it to break into devices or accounts, to make or spread harmful software, to steal data or passwords, to deceive, threaten or harass people, or to make illegal content.</p>
+<p>Skills for illegal purposes are forbidden, and so are skills that try to get around permissions or safety checks. They are not accepted into the marketplace or are taken out of it, and their authors are banned from it.</p>
+<p>Do not present Cinderpanda or a changed version of it as your own work or as an official version, and do not remove notes about its maker or about licenses.</p>
+</section>
+<section id="ownership">
+<h2>5. Ownership</h2>
+<p>The name Cinderpanda, the panda, the logo and the texts and code of the app belong to the maker, as far as the law protects them. Using the app does not make any of this yours.</p>
+<p>What you write, open or create with Cinderpanda stays yours. The maker claims no rights to it. If and how the law protects something an AI has made depends on your country and on the rules of the AI provider.</p>
+<p>Cinderpanda contains fonts and program parts made by other people. Their own licenses apply to those parts. The list is on the Terms page, cinderpanda.github.io/terms.</p>
+</section>
+<section id="skills-and-extensions">
+<h2>6. Skills and extensions</h2>
+<p>Skills and extensions belong to the people who made them and can have terms of their own. Extensions are programs. Install only what you trust.</p>
+<p>Nobody checked skills marked as unverified. You install them at your own risk. A check does not mean that a skill is free of mistakes either.</p>
+</section>
+<section id="ai-makes-mistakes">
+<h2>7. AI makes mistakes</h2>
+<p>AI models can be wrong, even when they sound sure. Check important answers, and do not rely on them alone when it comes to health, law, money or safety.</p>
+<p>Cinderpanda can change files and settings on this PC. What it asks you first depends on your permissions. Keep your own backups of everything that matters to you.</p>
+</section>
+<section id="privacy-and-your-data">
+<h2>8. Privacy and your data</h2>
+<p>Your chats, pictures, settings and what Cinderpanda remembers are stored on this PC. The person who makes Cinderpanda does not receive them. There is no tracking and no advertising.</p>
+<p>With a model on this PC, your messages stay on this PC. If you use a model through an API key or a website, your messages and everything the model needs for its work go to that provider. Its own terms and privacy rules then apply.</p>
+<p>Windows encrypts your API keys. Each one is only sent to the provider it belongs to.</p>
+<p>Voice input turns your speech into text on this PC and does not save the recording. Memories also stay on this PC, unless you allow them for cloud models and websites.</p>
+<p>At every start, Cinderpanda looks at cinderpanda.github.io for newer terms. It also loads the list of verified skills from GitHub, at the start and every few hours. It sends nothing about you or your chats. As with every website, GitHub, which runs both, can see your IP address.</p>
+<p>Cinderpanda also connects to the internet when you use something that needs it, such as web pages, downloads of models, or skills from GitHub.</p>
+<p>You can delete your chats, memories and API keys in Cinderpanda at any time. This does not delete what a provider or website has already received. Ask them about that.</p>
+</section>
+<section id="other-services-and-links">
+<h2>9. Other services and links</h2>
+<p>AI providers, websites and programs that you use together with Cinderpanda have terms of their own, and you have to follow those too. Cinderpanda does not belong to any of these companies and is not supported by them.</p>
+<p>Cinderpanda and its Terms page contain links to other websites. The maker does not control them and is not responsible for what they show or do.</p>
+</section>
+<section id="availability-and-changes-to-the-app">
+<h2>10. Availability and changes to the app</h2>
+<p>Cinderpanda is an early version. The maker may change it, add or remove functions, or stop working on it. There is no promise of updates or help, or that it keeps working with every model, website or program.</p>
+</section>
+<section id="no-guarantee-and-liability">
+<h2>11. No guarantee and liability</h2>
+<p>You get Cinderpanda as it is. Nobody promises that it always works, has no mistakes or suits a certain purpose.</p>
+<p>As far as the law allows, the person who makes Cinderpanda is not liable for damage from using it, such as lost files. Rights that the law gives you and that cannot be excluded stay as they are.</p>
+</section>
+<section id="ending-your-use">
+<h2>12. Ending your use</h2>
+<p>You can stop using Cinderpanda at any time by closing and deleting it. Your data stays on this PC until you delete it too.</p>
+<p>If you break these terms, you may no longer use Cinderpanda. There is no account that could be blocked, but skills, extensions and their authors can be taken out of the marketplace.</p>
+</section>
+<section id="when-these-terms-change">
+<h2>13. When these terms change</h2>
+<p>The date at the top shows when these terms were last updated. When they change, Cinderpanda shows them again and asks you to accept them before you go on.</p>
+<p>If you do not agree, close Cinderpanda and stop using it. Your chats, keys and settings stay on this PC.</p>
+<p>If a translation says something different, the English text counts.</p>
+</section>
+<section id="law-and-courts">
+<h2>14. Law and courts</h2>
+<p><mark>[To be completed: the country whose law applies and the courts in charge]</mark></p>
+<p>Until this is filled in, the law decides which rules and courts apply to you. If you are a consumer, you always keep the rights that the law of your country gives you.</p>
+</section>
+<section id="contact">
+<h2>15. Contact</h2>
+<p>Questions about these terms? You can reach the person who makes Cinderpanda on GitHub, under the name cinderpanda.</p>
+<p><a href="https://github.com/cinderpanda">github.com/cinderpanda</a></p>
+</section>
+<section id="licenses">
+<h2>16. Licenses of the parts</h2>
+<p>Cinderpanda uses these fonts and program parts by other people. Each one has a license of its own, which applies to that part. Many of them bring smaller parts along, which come with their own licenses.</p>
+<h3>Program parts</h3>
+<ul class="parts">
+<li><a href="https://www.npmjs.com/package/@anthropic-ai/sdk">@anthropic-ai/sdk</a><span>Apache-2.0</span></li>
+<li><a href="https://www.npmjs.com/package/@cantoo/pdf-lib">@cantoo/pdf-lib</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/electron">electron</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/fflate">fflate</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/fontkit">fontkit</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/highlight.js">highlight.js</a><span>BSD-3-Clause</span></li>
+<li><a href="https://www.npmjs.com/package/lowlight">lowlight</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/lucide-react">lucide-react</a><span>ISC</span></li>
+<li><a href="https://www.npmjs.com/package/mdast-util-from-markdown">mdast-util-from-markdown</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/mdast-util-gfm">mdast-util-gfm</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/micromark-extension-gfm">micromark-extension-gfm</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/@modelcontextprotocol/client">@modelcontextprotocol/client</a><span>Apache-2.0</span></li>
+<li><a href="https://www.npmjs.com/package/@napi-rs/canvas">@napi-rs/canvas</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/pdfjs-dist">pdfjs-dist</a><span>Apache-2.0</span></li>
+<li><a href="https://www.npmjs.com/package/react">react</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/react-dom">react-dom</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/react-markdown">react-markdown</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/rehype-highlight">rehype-highlight</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/remark-gfm">remark-gfm</a><span>MIT</span></li>
+<li><a href="https://www.npmjs.com/package/@xmldom/xmldom">@xmldom/xmldom</a><span>MIT</span></li>
+</ul>
+<h3>Fonts</h3>
+<p>All 31 fonts are under the SIL Open Font License 1.1 (<a href="https://openfontlicense.org">openfontlicense.org</a>): <a href="https://www.npmjs.com/package/@fontsource-variable/atkinson-hyperlegible-next">Atkinson Hyperlegible Next</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/cascadia-code">Cascadia Code</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/dm-sans">DM Sans</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/figtree">Figtree</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/fira-code">Fira Code</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/geist">Geist</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/geist-mono">Geist Mono</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/hanken-grotesk">Hanken Grotesk</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/ibm-plex-sans">IBM Plex Sans</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/instrument-sans">Instrument Sans</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/inter">Inter</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono">JetBrains Mono</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/lexend">Lexend</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/literata">Literata</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/lora">Lora</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/manrope">Manrope</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/merriweather">Merriweather</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/newsreader">Newsreader</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/nunito-sans">Nunito Sans</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/onest">Onest</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/open-sans">Open Sans</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/plus-jakarta-sans">Plus Jakarta Sans</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/public-sans">Public Sans</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/red-hat-text">Red Hat Text</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/roboto">Roboto</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/roboto-mono">Roboto Mono</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/rubik">Rubik</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/source-code-pro">Source Code Pro</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/source-sans-3">Source Sans 3</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/source-serif-4">Source Serif 4</a>, <a href="https://www.npmjs.com/package/@fontsource-variable/work-sans">Work Sans</a>.</p>
+<h3>Voice input</h3>
+<p>Voice input is not part of the app. If you install it, Cinderpanda downloads <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> and a Whisper speech model by OpenAI. Both are under the MIT license.</p>
+</section>
+<footer><p><a href="https://github.com/cinderpanda/cinderpanda">Cinderpanda on GitHub</a></p></footer>
+</main>
+</div>
+</body>
+</html>
